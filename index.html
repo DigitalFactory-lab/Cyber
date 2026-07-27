@@ -146,6 +146,13 @@ section.bloc{padding:var(--space-section) 0}
 .outils-anim p svg{flex:none; margin-top:1px; color:var(--mauve)}
 .outils-anim a{color:var(--ink); font-weight:700; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:2px}
 .outils-anim a:hover{text-decoration-color:var(--mauve)}
+.fg-form{display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 0}
+.fg-form input{flex:1; min-width:150px; padding:9px 12px; font-size:15px; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--ink); font-family:inherit}
+.fg-form input:focus{outline:none; border-color:var(--mauve); box-shadow:0 0 0 3px var(--mauve-tint)}
+.fg-form button{padding:9px 16px; font-size:14px; font-weight:700; color:#fff; background:var(--mauve); border:none; border-radius:9px; cursor:pointer}
+.fg-form button:hover{background:#4A3494}
+.fg-error{margin:8px 0 0 !important; color:#CC3D55; font-weight:600}
+.outils-anim p.fg-error[hidden]{display:none}
 .prog .row{color:var(--muted)}
 .prog .row.pause .t{font-weight:500; font-size:15px; color:var(--muted)}
 .prog .row .go{display:none}
@@ -332,8 +339,18 @@ footer.site .wrap{display:flex; justify-content:space-between; gap:16px; flex-wr
     </div>
     <div class="outils-anim">
       <p class="kicker" style="margin:0 0 8px">Outils formateur</p>
-      <p><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14V5a2 2 0 0 0-4 0v9a4 4 0 1 0 4 0Z"/></svg><a href="barometre.html">Le baromètre de confiance</a> — réservé au formateur : à ouvrir uniquement sur votre tablette.</p>
-      <p><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><a href="carnet.html">Le carnet de bord à imprimer</a> — à tirer en série et à distribuer avant l'atelier.</p>
+      <div id="formateurGate">
+        <p><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Ces outils sont réservés au formateur. Saisissez le code d'accès pour les afficher.</p>
+        <form class="fg-form" id="fgForm" autocomplete="off">
+          <input type="password" id="fgCode" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Code formateur" aria-label="Code formateur">
+          <button type="submit">Déverrouiller</button>
+        </form>
+        <p id="fgError" class="fg-error" hidden role="alert">Code incorrect — réessayez.</p>
+      </div>
+      <div id="formateurLinks" hidden>
+        <p><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14V5a2 2 0 0 0-4 0v9a4 4 0 1 0 4 0Z"/></svg><a href="barometre.html">Le baromètre de confiance</a> — réservé au formateur : à ouvrir uniquement sur votre tablette.</p>
+        <p><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><a href="carnet.html">Le carnet de bord à imprimer</a> — à tirer en série et à distribuer avant l'atelier.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -417,6 +434,29 @@ footer.site .wrap{display:flex; justify-content:space-between; gap:16px; flex-wr
       location.reload();
     }
   });
+})();
+
+// Acc\u00e8s formateur \u2014 verrou l\u00e9ger c\u00f4t\u00e9 navigateur (pas une vraie s\u00e9curit\u00e9,
+// juste pour \u00e9viter que les participants ouvrent ces pages par hasard).
+// Aucune m\u00e9morisation : la page reverrouille \u00e0 chaque rechargement.
+(function(){
+  var form=document.getElementById('fgForm');
+  if(!form) return;
+  var CODE='Digital2026';
+  var champ=document.getElementById('fgCode');
+  var err=document.getElementById('fgError');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(champ.value.trim()===CODE){
+      document.getElementById('formateurGate').hidden=true;
+      document.getElementById('formateurLinks').hidden=false;
+    } else {
+      err.hidden=false;
+      champ.value='';
+      champ.focus();
+    }
+  });
+  champ.addEventListener('input', function(){ err.hidden=true; });
 })();
 </script>
 </body>
