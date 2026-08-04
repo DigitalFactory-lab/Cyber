@@ -34,6 +34,13 @@
 .ligne-rapport .jt{font-weight:800; color:var(--mauve-dark)}
 .ligne-rapport .rang{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%;
   background:linear-gradient(135deg,var(--mauve),var(--blue)); color:#fff; font-weight:800; font-size:13px; margin-right:8px; vertical-align:middle}
+.corr-row{border-bottom:1px solid var(--border); padding:12px 0}
+.corr-row:last-child{border-bottom:none}
+.corr-row .jt{font-weight:800; color:var(--mauve-dark)}
+.corr-row .vous{font-size:13.5px; color:var(--muted)}
+.corr-row .vous.diff{color:var(--bad); font-weight:700}
+.corr-row .vous.ok{color:var(--ok); font-weight:700}
+.corr-row .pk{margin:5px 0 0}
 .ligne-rapport.top3{background:var(--mauve-soft); border:1px solid var(--mauve);
   border-radius:12px; padding:12px 15px; margin-bottom:10px}
 .ligne-rapport.top3 .tag.mauve{margin-bottom:6px; display:inline-block}
@@ -117,6 +124,11 @@
       <button class="btn bleu" id="comparer">Comparer avec la correction proposée</button>
     </div>
     <div id="validation">
+      <div class="card" style="margin-top:18px">
+        <h3 style="margin-top:0">Gravité — notre repère, à confronter avec vos choix</h3>
+        <p style="margin-top:0; color:var(--muted)">Il n'y a pas de vérité unique : c'est un repère pour situer chaque événement et nourrir la discussion, pas une note.</p>
+        <div id="corrGravite"></div>
+      </div>
       <div class="resultat ok" style="margin-top:18px">
         <span class="tag ok">Cas pratique bouclé</span>
         <p><b>Séquence d'urgence attendue :</b></p>
@@ -164,13 +176,20 @@
 <script>
 (function(){
 var JOURS=[
- {j:'Lundi', t:'Le nouveau GSM', q:'Mon nouveau GSM est super. Pas mis de code, ça me fait gagner du temps.'},
- {j:'Lundi', t:'Un seul mot de passe', q:'J\'ai mis le même mot de passe partout : nadia1990. Comme ça je ne l\'oublie pas.'},
- {j:'Mardi', t:'Le colis bpost', q:'Reçu un SMS de bpost pour un colis bloqué. J\'ai payé les 1,99 € de frais avec ma carte, via le lien.'},
- {j:'Mercredi', t:'Le Wi-Fi du café', q:'Au café, j\'ai profité du Wi-Fi gratuit pour consulter mon compte en banque.'},
- {j:'Jeudi', t:'Le CV complet', q:'J\'ai mis mon CV en ligne avec tout : adresse complète, date de naissance, numéro de registre national. Plus c\'est complet, plus c\'est sérieux, non ?'},
- {j:'Vendredi', t:'L\'offre en or', q:'Une offre d\'emploi incroyable par mail : 3 500 € en télétravail ! Ils voulaient juste une copie de ma carte d\'identité pour finaliser. Je l\'ai envoyée.'},
- {j:'Samedi', t:'Catastrophe', q:'Mon PC est bloqué, tous mes fichiers sont verrouillés, on me réclame 500 €. Et des retraits bizarres apparaissent sur mon compte…'}
+ {j:'Lundi', t:'Le nouveau GSM', q:'Mon nouveau GSM est super. Pas mis de code, ça me fait gagner du temps.',
+  g:2, pk:'Sans code, tout est ouvert au premier venu si le téléphone est perdu ou volé — c\'est la porte d\'entrée de toute la vie numérique.'},
+ {j:'Lundi', t:'Un seul mot de passe', q:'J\'ai mis le même mot de passe partout : nadia1990. Comme ça je ne l\'oublie pas.',
+  g:3, pk:'Un mot de passe unique et devinable (prénom + année) : si un seul site fuit, tous les comptes tombent d\'un coup.'},
+ {j:'Mardi', t:'Le colis bpost', q:'Reçu un SMS de bpost pour un colis bloqué. J\'ai payé les 1,99 € de frais avec ma carte, via le lien.',
+  g:3, pk:'Hameçonnage : les données de la carte sont livrées à un fraudeur — c\'est le point de départ des retraits.'},
+ {j:'Mercredi', t:'Le Wi-Fi du café', q:'Au café, j\'ai profité du Wi-Fi gratuit pour consulter mon compte en banque.',
+  g:1, pk:'Wi-Fi public : le HTTPS protège l\'essentiel aujourd\'hui, le risque reste limité — mais on garde les opérations bancaires pour un réseau de confiance.'},
+ {j:'Jeudi', t:'Le CV complet', q:'J\'ai mis mon CV en ligne avec tout : adresse complète, date de naissance, numéro de registre national. Plus c\'est complet, plus c\'est sérieux, non ?',
+  g:2, pk:'Registre national, adresse et date de naissance en ligne : la matière première de l\'usurpation d\'identité et du phishing ciblé.'},
+ {j:'Vendredi', t:'L\'offre en or', q:'Une offre d\'emploi incroyable par mail : 3 500 € en télétravail ! Ils voulaient juste une copie de ma carte d\'identité pour finaliser. Je l\'ai envoyée.',
+  g:3, pk:'Fausse offre : une copie de la carte d\'identité envoyée à un escroc ouvre la porte à l\'usurpation d\'identité.'},
+ {j:'Samedi', t:'Catastrophe', q:'Mon PC est bloqué, tous mes fichiers sont verrouillés, on me réclame 500 €. Et des retraits bizarres apparaissent sur mon compte…',
+  g:3, pk:'Rançongiciel + retraits : l\'attaque est active, fichiers bloqués et argent touché en même temps.'}
 ];
 var etat=JOURS.map(function(){return {erreur:'', action:'', grav:0, fait:false};});
 var wrap=document.getElementById('journal');
@@ -260,8 +279,23 @@ document.getElementById('genRapport').addEventListener('click',function(){
   r.scrollIntoView({behavior:'smooth'});
 });
 
+var NIV={1:'Imprudence',2:'Risqué',3:'Critique'};
 document.getElementById('comparer').addEventListener('click',function(){
   CR.marquer('nadia');
+  var cg=document.getElementById('corrGravite'), h='';
+  JOURS.forEach(function(d,i){
+    var vous=etat[i].grav, ligne='';
+    if(vous){
+      var cls=(vous===d.g)?'ok':'diff';
+      ligne=' <span class="vous '+cls+'">— votre évaluation : '+NIV[vous]+(vous===d.g?' ✓':' (à revoir)')+'</span>';
+    }
+    h+='<div class="corr-row">'+
+       '<span class="jt">'+d.j+' — '+d.t+'</span> '+
+       '<span class="tag '+GTAG[d.g]+'">'+d.g+' · '+NIV[d.g]+'</span>'+ligne+
+       '<div class="pk">'+d.pk+'</div>'+
+       '</div>';
+  });
+  cg.innerHTML=h;
   var v=document.getElementById('validation');
   v.classList.add('actif');
   v.scrollIntoView({behavior:'smooth'});
