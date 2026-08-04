@@ -365,32 +365,40 @@
   motifSvg.addEventListener('pointerup',finTrace);
   motifSvg.addEventListener('pointercancel',finTrace);
   document.getElementById('motifReset').addEventListener('click',function(){motifSeq=[]; majMotif(); motifLive.style.display='none'; vide('v-motif');});
+  function pgcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;}
   document.getElementById('motifOk').addEventListener('click',function(){
-    var connus={'1236':'un L inversé','1478':'un L','1235':'une diagonale simple','1596':'un Z',
-                '12369':'un grand L','14789':'un grand L','1256':'un carré partiel','32147':'un S'};
-    var cle=motifSeq.join('');
     if(motifSeq.length<4){
       verdict('v-motif','alerte','Trop court',
         ['Moins de 4 points : quelques dizaines de possibilités seulement.',
          'Et un schéma court se lit par-dessus l\'épaule en une seconde.']);
       return;
     }
-    var lignes=['123','456','789','147','258','369','159','357'];
-    var estLigne = motifSeq.length<=5 && lignes.some(function(l){return cle.indexOf(l)===0||cle.split('').reverse().join('').indexOf(l)===0;});
-    if(connus[cle] || estLigne){
+    // nombre de changements de direction ; les points intermédiaires alignés n'en ajoutent pas
+    var virages=0, dirPrec=null;
+    for(var i=1;i<motifSeq.length;i++){
+      var a=centres[motifSeq[i-1]], b=centres[motifSeq[i]];
+      var dx=b.x-a.x, dy=b.y-a.y, g=pgcd(dx,dy);
+      var dir=(dx/g)+','+(dy/g);
+      if(dirPrec!==null && dir!==dirPrec) virages++;
+      dirPrec=dir;
+    }
+    var nom = virages===0 ? 'une ligne droite'
+            : virages===1 ? 'un angle simple (L, V, « 7 »)'
+            : 'une forme simple (Z, U, S, escalier)';
+    if(virages<=2){
       verdict('v-motif','alerte','Devinable',
-        ['Ce tracé ressemble à '+(connus[cle]||'une ligne droite')+' : les formes en L, Z et lignes sont les premières testées.',
-         'Autre faiblesse du schéma : la trace de doigt reste visible sur l\'écran.'],
-        'Si vous aimez le schéma : 6 points minimum, avec des croisements — ou passez au code 6 chiffres.');
+        ['Ce tracé dessine '+nom+' : les lignes, L, Z, U et autres formes « logiques » sont les premières essayées.',
+         'Deux faiblesses en plus, propres au schéma : il se lit par-dessus l\'épaule, et la trace du doigt reste visible sur l\'écran.'],
+        'Si vous tenez au schéma : au moins 6 points, sans forme reconnaissable et avec des croisements — sinon, préférez un code à 6 chiffres.');
     } else if(motifSeq.length>=6){
       verdict('v-motif','verif','Correct',
-        ['Tracé long et sans forme évidente : mieux que la moyenne.',
+        ['Tracé long ('+motifSeq.length+' points) et sans forme évidente : mieux que la moyenne.',
          'Le schéma reste toutefois lisible par-dessus l\'épaule et laisse des traces sur l\'écran.'],
         'Le code à 6 chiffres ou la biométrie restent plus sûrs au quotidien.');
     } else {
       verdict('v-motif','verif','Moyen',
-        ['Pas de forme évidente, mais un tracé de '+motifSeq.length+' points reste vite observé et reproduit.'],
-        'Allongez à 6 points minimum — ou préférez un code 6 chiffres.');
+        ['Quelques changements de direction, mais un tracé de '+motifSeq.length+' points reste vite observé et reproduit.'],
+        'Allongez et croisez davantage — ou préférez un code à 6 chiffres.');
     }
   });
 
