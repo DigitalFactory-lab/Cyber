@@ -271,24 +271,48 @@
 
   function analyseCode(c){
     var pieges=[];
-    var suites='0123456789', suitesInv='9876543210';
-    if(suites.indexOf(c)>-1 || suitesInv.indexOf(c)>-1){pieges.push('Une suite (comme '+c+') fait partie des tout premiers codes essayés.');}
+    function blocRepete(s){
+      for(var L=1;L<=s.length/2;L++){
+        if(s.length%L) continue;
+        var bloc=s.slice(0,L), ok=true;
+        for(var i=L;i<s.length;i+=L){ if(s.slice(i,i+L)!==bloc){ok=false;break;} }
+        if(ok) return true;
+      }
+      return false;
+    }
+    // suite régulière : écart constant entre chiffres (1234, 4321, 2468, 0369…)
+    var pasReg=true, d0=c.charCodeAt(1)-c.charCodeAt(0);
+    for(var k=2;k<c.length;k++){ if(c.charCodeAt(k)-c.charCodeAt(k-1)!==d0){pasReg=false;break;} }
+    if(pasReg && d0!==0){pieges.push('Une suite régulière (comme '+c+') fait partie des tout premiers codes essayés.');}
+    // un seul chiffre répété (0000)
     if(/^(\d)\1+$/.test(c)){pieges.push('Un chiffre répété ('+c+') est deviné immédiatement.');}
+    // motif répété (1212, 696969, 123123)
+    else if(blocRepete(c)){pieges.push('Un motif répété ('+c+') : très courant, donc testé très tôt.');}
+    // chiffres par paires (1122, 112233)
+    else if(/^(\d)\1(\d)\2$/.test(c) || /^(\d)\1(\d)\2(\d)\3$/.test(c)){pieges.push('Des chiffres par paires ('+c+') : un grand classique, facile à deviner.');}
+    // colonnes / diagonales / coins du clavier
+    if(['2580','0852','1379','9731','7913','3197','147258','258369','159357','357159'].indexOf(c)>-1){
+      pieges.push('C\'est une colonne, une diagonale ou les coins du clavier — dans le top des codes connus.');
+    }
     if(c.length===4){
       var n=parseInt(c,10);
-      if(n>=1940 && n<=2015){pieges.push('On dirait une année de naissance — c\'est la première chose qu\'un proche ou un fraudeur essaie.');}
-      var mm=parseInt(c.slice(0,2),10), jj=parseInt(c.slice(2),10);
-      if(mm>=1&&mm<=31&&jj>=1&&jj<=12 && !(n>=1940&&n<=2015)){pieges.push('On dirait une date (jour/mois) — facile à deviner pour qui vous connaît.');}
+      if(n>=1940 && n<=2015){pieges.push('On dirait une année de naissance — la première chose qu\'un proche ou un fraudeur essaie.');}
+      else{
+        var jour=parseInt(c.slice(0,2),10), mois=parseInt(c.slice(2),10);
+        if(jour>=1&&jour<=31&&mois>=1&&mois<=12){pieges.push('On dirait une date (jour/mois) — facile à deviner pour qui vous connaît.');}
+      }
     }
-    if(c==='2580'||c==='0852'){pieges.push('2580, c\'est la colonne du clavier — dans le top des codes connus.');}
     if(c.length===6){
       var a=parseInt(c.slice(0,4),10), a2=parseInt(c.slice(2),10);
       if((a>=1940&&a<=2015)||(a2>=1940&&a2<=2015)){pieges.push('Ce code contient ce qui ressemble à une année de naissance.');}
+      var jj=parseInt(c.slice(0,2),10), mm=parseInt(c.slice(2,4),10);
+      if(jj>=1&&jj<=31&&mm>=1&&mm<=12){pieges.push('On dirait une date de naissance (jour/mois/année) — devinable par un proche.');}
     }
+    pieges=pieges.filter(function(v,i){return pieges.indexOf(v)===i;});
     if(pieges.length){
       verdict('v-code','alerte','Devinable',
-        pieges.concat(['Les fraudeurs (et les proches curieux) essaient d\'abord les codes évidents : suites, répétitions, dates.']),
-        'Choisissez '+codeLen+' chiffres sans logique — pas de date, pas de suite.');
+        pieges.concat(['Les fraudeurs (et les proches curieux) essaient d\'abord les codes évidents : suites, répétitions, motifs, dates.']),
+        'Choisissez '+codeLen+' chiffres sans logique — pas de date, pas de suite, pas de motif.');
     } else if(c.length===4){
       verdict('v-code','verif','Correct',
         ['Rien d\'évident : bien.',
