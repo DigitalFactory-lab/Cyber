@@ -16,9 +16,14 @@
 .pad{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
 .pad button{font-size:22px; padding:13px 0; border-radius:12px; border:1px solid #DBDAE6; background:#fff; cursor:pointer; min-height:52px}
 .pad button:active{background:var(--mauve-soft)}
-.motif{display:grid; grid-template-columns:repeat(3,70px); gap:20px; justify-content:center; margin:18px auto}
-.motif button{width:70px; height:70px; border-radius:50%; border:3px solid #B9B7CC; background:#fff; cursor:pointer; font-size:18px; font-weight:700; color:transparent}
-.motif button.pris{border-color:var(--mauve); background:var(--mauve-soft); color:var(--mauve-dark)}
+.motif-pad{width:100%; max-width:260px; margin:18px auto; touch-action:none; user-select:none; -webkit-user-select:none}
+#motifSvg{width:100%; height:auto; display:block; cursor:pointer}
+.motif-dot{fill:#fff; stroke:#B9B7CC; stroke-width:3}
+.motif-dot.pris{stroke:var(--mauve)}
+.motif-core{fill:var(--mauve); opacity:0; transition:opacity .1s}
+.motif-core.pris{opacity:1}
+.motif-trace{fill:none; stroke:var(--mauve); stroke-width:6; stroke-linecap:round; stroke-linejoin:round; opacity:.85}
+.motif-live{stroke:var(--mauve); stroke-width:6; stroke-linecap:round; opacity:.45; display:none}
 .choix-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px}
 .choice{background:var(--card); border:2px solid var(--border); border-radius:14px; padding:14px 10px;
   font-size:15.5px; font-weight:600; cursor:pointer; min-height:76px;
@@ -105,8 +110,14 @@
 
       <div class="panel" id="p-motif">
         <h3>Schéma de déverrouillage</h3>
-        <p>Touchez au moins 4 points dans l'ordre de votre schéma, puis testez.</p>
-        <div class="motif" id="motifGrid" aria-label="Grille de schéma 3 par 3"></div>
+        <p>Reliez au moins 4 points en glissant le doigt, comme sur un téléphone, puis testez.</p>
+        <div class="motif-pad">
+          <svg id="motifSvg" viewBox="0 0 250 250" role="img" aria-label="Grille de schéma 3 par 3, à relier au doigt">
+            <polyline id="motifPath" class="motif-trace" points=""></polyline>
+            <line id="motifLive" class="motif-live"></line>
+            <g id="motifDots"></g>
+          </svg>
+        </div>
         <div class="actions" style="justify-content:center">
           <button class="btn ghost" id="motifReset">Recommencer</button>
           <button class="btn" id="motifOk">Tester ce schéma</button>
@@ -291,26 +302,69 @@
     }
   }
 
-  var grid=document.getElementById('motifGrid');
+  var NS='http://www.w3.org/2000/svg';
+  var motifSvg=document.getElementById('motifSvg');
+  var motifDots=document.getElementById('motifDots');
+  var motifPath=document.getElementById('motifPath');
+  var motifLive=document.getElementById('motifLive');
+  var centres={}, STEP=90, BASE=35;
+  // point traversé automatiquement quand on relie deux points alignés (comme un vrai téléphone)
+  var MID={'1,3':2,'3,1':2,'4,6':5,'6,4':5,'7,9':8,'9,7':8,'1,7':4,'7,1':4,
+           '2,8':5,'8,2':5,'3,9':6,'9,3':6,'1,9':5,'9,1':5,'3,7':5,'7,3':5};
   for(var i=1;i<=9;i++){
-    (function(n){
-      var b=document.createElement('button');
-      b.textContent=n; b.setAttribute('aria-label','Point '+n);
-      b.addEventListener('click',function(){
-        if(motifSeq.indexOf(n)===-1){motifSeq.push(n); majMotif();}
-      });
-      grid.appendChild(b);
-    })(i);
+    var rr=Math.floor((i-1)/3), cc=(i-1)%3, x=BASE+cc*STEP, y=BASE+rr*STEP;
+    centres[i]={x:x,y:y};
+    var dot=document.createElementNS(NS,'circle');
+    dot.setAttribute('cx',x); dot.setAttribute('cy',y); dot.setAttribute('r',13);
+    dot.setAttribute('class','motif-dot'); dot.setAttribute('data-n',i);
+    var core=document.createElementNS(NS,'circle');
+    core.setAttribute('cx',x); core.setAttribute('cy',y); core.setAttribute('r',6);
+    core.setAttribute('class','motif-core'); core.setAttribute('data-n',i);
+    motifDots.appendChild(dot); motifDots.appendChild(core);
   }
   function majMotif(){
-    var bs=grid.querySelectorAll('button');
-    bs.forEach(function(b,idx){
-      var n=idx+1, pos=motifSeq.indexOf(n);
-      if(pos>-1){b.classList.add('pris'); b.textContent=pos+1;}
-      else{b.classList.remove('pris'); b.textContent=n;}
+    motifDots.querySelectorAll('circle').forEach(function(el){
+      var on=motifSeq.indexOf(parseInt(el.getAttribute('data-n'),10))>-1;
+      if(on){el.classList.add('pris');} else {el.classList.remove('pris');}
     });
+    motifPath.setAttribute('points', motifSeq.map(function(k){return centres[k].x+','+centres[k].y;}).join(' '));
   }
-  document.getElementById('motifReset').addEventListener('click',function(){motifSeq=[]; majMotif(); vide('v-motif');});
+  function pointSvg(e){
+    var r=motifSvg.getBoundingClientRect();
+    return {x:(e.clientX-r.left)/r.width*250, y:(e.clientY-r.top)/r.height*250};
+  }
+  function dotSous(p){
+    for(var k=1;k<=9;k++){var d=centres[k],dx=p.x-d.x,dy=p.y-d.y; if(dx*dx+dy*dy<32*32) return k;}
+    return 0;
+  }
+  function ajoute(k){
+    if(motifSeq.indexOf(k)>-1) return;
+    if(motifSeq.length){
+      var prev=motifSeq[motifSeq.length-1], mid=MID[prev+','+k];
+      if(mid && motifSeq.indexOf(mid)===-1) motifSeq.push(mid);
+    }
+    motifSeq.push(k); majMotif();
+  }
+  var trace=false;
+  motifSvg.addEventListener('pointerdown',function(e){
+    e.preventDefault(); trace=true;
+    try{motifSvg.setPointerCapture(e.pointerId);}catch(_){}
+    var k=dotSous(pointSvg(e)); if(k) ajoute(k);
+  });
+  motifSvg.addEventListener('pointermove',function(e){
+    if(!trace) return;
+    var p=pointSvg(e), k=dotSous(p); if(k) ajoute(k);
+    if(motifSeq.length){
+      var last=centres[motifSeq[motifSeq.length-1]];
+      motifLive.setAttribute('x1',last.x); motifLive.setAttribute('y1',last.y);
+      motifLive.setAttribute('x2',p.x); motifLive.setAttribute('y2',p.y);
+      motifLive.style.display='block';
+    }
+  });
+  function finTrace(){ trace=false; motifLive.style.display='none'; }
+  motifSvg.addEventListener('pointerup',finTrace);
+  motifSvg.addEventListener('pointercancel',finTrace);
+  document.getElementById('motifReset').addEventListener('click',function(){motifSeq=[]; majMotif(); motifLive.style.display='none'; vide('v-motif');});
   document.getElementById('motifOk').addEventListener('click',function(){
     var connus={'1236':'un L inversé','1478':'un L','1235':'une diagonale simple','1596':'un Z',
                 '12369':'un grand L','14789':'un grand L','1256':'un carré partiel','32147':'un S'};
