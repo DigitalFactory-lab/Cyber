@@ -32,6 +32,8 @@
 .ligne-rapport{border-bottom:1px solid var(--border); padding:12px 0}
 .ligne-rapport:last-child{border-bottom:none}
 .ligne-rapport .jt{font-weight:800; color:var(--mauve-dark)}
+.ligne-rapport .rang{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%;
+  background:linear-gradient(135deg,var(--mauve),var(--blue)); color:#fff; font-weight:800; font-size:13px; margin-right:8px; vertical-align:middle}
 .ligne-rapport.top3{background:var(--mauve-soft); border:1px solid var(--mauve);
   border-radius:12px; padding:12px 15px; margin-bottom:10px}
 .ligne-rapport.top3 .tag.mauve{margin-bottom:6px; display:inline-block}
@@ -79,7 +81,7 @@
         En une semaine, sa vie numérique a déraillé. Son journal de bord compte 7 événements.
         Pour chacun : <b>nommez l'erreur</b>, dites <b>ce qu'il fallait faire</b>, évaluez la <b>gravité</b>.</p>
         <p style="margin:8px 0 0; color:var(--muted)">Vos supports de la journée (bestiaire, fiches, cartes-mémo)
-        sont autorisés — et recommandés. Ce n'est pas de la triche, c'est le métier.</p>
+        sont autorisés — et recommandés. Ce n'est pas de la triche : un professionnel s'appuie sur ses ressources, il ne retient pas tout par cœur.</p>
       </div>
     </div>
   </section>
@@ -106,8 +108,8 @@
 
   <section class="card" id="rapport">
     <h2>Rapport de synthèse — équipe</h2>
-    <p style="margin-top:0; color:var(--muted)">Vos 7 événements, <b>classés du plus grave au moins grave</b> selon vos évaluations.
-    Les <b>3 en tête</b> (marqués « à défendre ») sont ceux que vous présenterez à l'oral — inutile de tout reprendre.</p>
+    <p style="margin-top:0; color:var(--muted)">Vos 7 événements, <b>classés du plus grave au moins grave</b> selon la gravité que vous avez attribuée.
+    Les <b>3 en tête</b> (marqués « À défendre à l'oral ») sont ceux que vous présenterez — inutile de tout reprendre.</p>
     <div id="rapportCorps"></div>
     <h2 style="margin-top:22px">Plan d'urgence proposé</h2>
     <ol id="rapportUrgence"></ol>
@@ -138,7 +140,7 @@
       <p style="margin-top:0"><b>Chaque équipe a 3 minutes de parole</b> devant le groupe. On ne reprend pas les 7 événements —
       votre rapport écrit les garde tous. À l'oral, vous ne défendez que le haut de la pile :</p>
       <ul style="margin:0 0 12px">
-        <li>vos <b>3 erreurs les plus graves</b> parmi les 7 (celles marquées « à défendre » dans le rapport) — et <b>pourquoi</b> ce sont les pires ;</li>
+        <li>vos <b>3 erreurs les plus graves</b> parmi les 7 (celles marquées « À défendre à l'oral » dans le rapport) — et <b>pourquoi</b> ce sont les pires ;</li>
         <li>vos <b>3 actions d'urgence</b>, dans l'ordre.</li>
       </ul>
       <p style="margin-bottom:0">Les équipes se complètent — pas de classement, pas de gagnant :
@@ -241,6 +243,7 @@ document.getElementById('genRapport').addEventListener('click',function(){
     var d=JOURS[i], s=etat[i], top=rang<3;
     html+='<div class="ligne-rapport'+(top?' top3':'')+'">'+
       (top?'<span class="tag mauve">À défendre à l\'oral</span>':'')+
+      '<span class="rang" title="Rang '+(rang+1)+' sur 7">'+(rang+1)+'</span>'+
       '<span class="jt">'+d.j+' — '+d.t+'</span>'+
       (s.grav?' <span class="tag '+GTAG[s.grav]+'">Gravité '+s.grav+'</span>':'')+
       '<br><b>Erreur :</b> '+(s.erreur||'<i>non analysé</i>')+
