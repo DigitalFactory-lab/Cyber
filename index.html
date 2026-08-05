@@ -153,6 +153,20 @@ section.bloc{padding:var(--space-section) 0}
 .fg-form button:hover{background:#4A3494}
 .fg-error{margin:8px 0 0 !important; color:#CC3D55; font-weight:600}
 .outils-anim p.fg-error[hidden]{display:none}
+.digcomp-link{font:inherit; font-weight:600; color:var(--ink); background:none; border:none; padding:0; cursor:pointer; display:inline-flex; align-items:center; gap:5px; border-bottom:1px dotted var(--mauve)}
+.digcomp-link:hover{color:var(--mauve)}
+.digcomp-link svg{width:14px; height:14px; color:var(--mauve); flex:none}
+.dc-modal{max-width:520px; width:calc(100% - 40px); border:none; border-radius:16px; padding:0; box-shadow:0 20px 60px rgba(27,26,43,.28)}
+.dc-modal::backdrop{background:rgba(27,26,43,.45)}
+.dc-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:22px 24px 0}
+.dc-head h3{margin:0; font-size:20px; color:var(--ink)}
+.dc-close{background:none; border:none; cursor:pointer; color:var(--muted); padding:6px; border-radius:8px; line-height:0; flex:none}
+.dc-close:hover{background:var(--wash); color:var(--ink)}
+.dc-body{padding:12px 24px 24px; color:var(--muted); font-size:15.5px; line-height:1.6}
+.dc-body p{margin:0 0 12px}
+.dc-body b{color:var(--ink)}
+.dc-off{display:inline-block; font-weight:700; color:var(--blue); text-decoration:none; border-bottom:1px solid var(--blue-tint)}
+.dc-off:hover{border-color:var(--blue)}
 .prog .row{color:var(--muted)}
 .prog .row.pause .t{font-weight:500; font-size:15px; color:var(--muted)}
 .prog .row .go{display:none}
@@ -237,7 +251,7 @@ footer.site .wrap{display:flex; justify-content:space-between; gap:16px; flex-wr
       <a class="btn btn-ghost" href="#programme">Voir le programme</a>
     </div>
     <div class="trust">
-      <b>DigComp 3.0 — Domaine 4 · Sécurité</b>
+      <button type="button" class="digcomp-link" id="digcompOpen">DigComp 3.0 — Domaine 4 · Sécurité <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg></button>
       <span class="dot"></span>
       <span>Exercices pratiques, sans compte ni collecte de données</span>
     </div>
@@ -414,6 +428,18 @@ footer.site .wrap{display:flex; justify-content:space-between; gap:16px; flex-wr
   </div>
 </footer>
 
+<dialog id="digcompModal" class="dc-modal">
+  <div class="dc-head">
+    <h3>C'est quoi, « DigComp — Domaine 4 » ?</h3>
+    <button type="button" class="dc-close" id="dcClose" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button>
+  </div>
+  <div class="dc-body">
+    <p><b>DigComp</b> est le <b>cadre européen des compétences numériques</b> : la référence officielle de l'Union européenne qui définit ce que « savoir utiliser le numérique » veut dire, réparti en 5 grands domaines.</p>
+    <p>Le <b>Domaine 4, « Sécurité »</b>, couvre la protection de ses appareils, de ses données personnelles, de sa vie privée et de son bien-être en ligne. <b>C'est exactement le sujet de cet atelier.</b></p>
+    <p style="margin-bottom:0"><a class="dc-off" href="https://joint-research-centre.ec.europa.eu/scientific-activities-z/education-and-training/digital-transformation-education/digital-competence-framework-citizens-digcomp_en" target="_blank" rel="noopener">Le cadre officiel sur le site de la Commission européenne →</a></p>
+  </div>
+</dialog>
+
 <script src="assets/site.js"></script>
 <script>
 (function(){
@@ -457,6 +483,18 @@ footer.site .wrap{display:flex; justify-content:space-between; gap:16px; flex-wr
     }
   });
   champ.addEventListener('input', function(){ err.hidden=true; });
+})();
+
+// Fenêtre d'explication « DigComp — Domaine 4 »
+(function(){
+  var modal=document.getElementById('digcompModal'), open=document.getElementById('digcompOpen');
+  if(!modal || !open) return;
+  open.addEventListener('click', function(){
+    if(modal.showModal) modal.showModal(); else modal.setAttribute('open','');
+  });
+  var close=document.getElementById('dcClose');
+  if(close) close.addEventListener('click', function(){ modal.close ? modal.close() : modal.removeAttribute('open'); });
+  modal.addEventListener('click', function(e){ if(e.target===modal) modal.close(); });
 })();
 </script>
 </body>
