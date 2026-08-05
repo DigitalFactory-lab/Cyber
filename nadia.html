@@ -27,8 +27,11 @@
 .gbtn{min-height:50px; flex:1; min-width:118px; border-radius:12px; border:2px solid var(--border);
   background:var(--card); font-weight:800; font-size:14px; cursor:pointer; text-transform:uppercase; letter-spacing:.03em}
 .gbtn[data-g="1"].on{border-color:var(--warn); color:var(--warn); background:var(--warn-soft)}
-.gbtn[data-g="2"].on{border-color:#B05A10; color:#B05A10; background:#FAEBDC}
+.gbtn[data-g="2"].on{border-color:#C2560E; color:#C2560E; background:#FBE7D6}
 .gbtn[data-g="3"].on{border-color:var(--bad); color:var(--bad); background:var(--bad-soft)}
+.tag.grav1{background:var(--warn-soft); color:var(--warn)}
+.tag.grav2{background:#FBE7D6; color:#C2560E}
+.tag.grav3{background:var(--bad-soft); color:var(--bad)}
 .ligne-rapport{border-bottom:1px solid var(--border); padding:12px 0}
 .ligne-rapport:last-child{border-bottom:none}
 .ligne-rapport .jt{font-weight:800; color:var(--mauve-dark)}
@@ -251,7 +254,7 @@ wrap.addEventListener('click',function(e){
   }
 });
 
-var GTAG={1:'verif',2:'verif',3:'alerte'};
+var GTAG={1:'grav1',2:'grav2',3:'grav3'};
 document.getElementById('genRapport').addEventListener('click',function(){
   var corps=document.getElementById('rapportCorps');
   // Classer du plus grave au moins grave ; à gravité égale, on garde l'ordre chronologique
