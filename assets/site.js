@@ -20,3 +20,65 @@ var CR = (function(){
     reinitialiser: function(){ try { localStorage.removeItem(KEY); } catch(e){} }
   };
 })();
+
+/* Minuteur formateur — activable manuellement, bip de fin (Web Audio, hors ligne).
+   Ne s'affiche que sur les pages dont le <body> porte l'attribut data-chrono. */
+(function(){
+  function init(){
+    if(!document.body || !document.body.hasAttribute('data-chrono')) return;
+    if(document.getElementById('chronoWidget')) return;
+
+    var total = 5*60, restant = total, timer = null, enMarche = false, actx = null;
+
+    var wrap = document.createElement('div');
+    wrap.id = 'chronoWidget'; wrap.className = 'chrono';
+    wrap.innerHTML =
+      '<button type="button" class="chrono-pill" id="chronoPill" aria-expanded="false">'+
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V9"/><path d="M9 2h6"/></svg><span>Minuteur</span></button>'+
+      '<div class="chrono-panel" id="chronoPanel" hidden>'+
+        '<div class="chrono-tete"><b>Minuteur</b><button type="button" class="chrono-x" id="chronoX" aria-label="Fermer le minuteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div>'+
+        '<div class="chrono-aff" id="chronoAff">05:00</div>'+
+        '<div class="chrono-presets" id="chronoPresets"><button type="button" data-min="3">3</button><button type="button" data-min="5">5</button><button type="button" data-min="10">10</button><button type="button" data-min="25">25</button><span class="chrono-unit">min</span></div>'+
+        '<div class="chrono-cmd"><button type="button" class="chrono-go" id="chronoGo">Démarrer</button><button type="button" class="chrono-reset" id="chronoReset">Reset</button></div>'+
+      '</div>';
+    document.body.appendChild(wrap);
+
+    var pill=document.getElementById('chronoPill'), panel=document.getElementById('chronoPanel'),
+        aff=document.getElementById('chronoAff'), go=document.getElementById('chronoGo');
+
+    function fmt(s){ var m=Math.floor(s/60), r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
+    function maj(){ aff.textContent=fmt(restant); }
+    function debloqueAudio(){ try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); }catch(e){} }
+    function beep(){
+      try{
+        if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+        var t0=actx.currentTime;
+        [0,0.28,0.56].forEach(function(d){
+          var o=actx.createOscillator(), g=actx.createGain();
+          o.type='sine'; o.frequency.value=880; o.connect(g); g.connect(actx.destination);
+          g.gain.setValueAtTime(0.0001,t0+d);
+          g.gain.exponentialRampToValueAtTime(0.5,t0+d+0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.22);
+          o.start(t0+d); o.stop(t0+d+0.24);
+        });
+      }catch(e){}
+    }
+    function stop(){ clearInterval(timer); timer=null; enMarche=false; go.textContent='Démarrer'; }
+    function fini(){ stop(); restant=0; maj(); aff.classList.add('chrono-fini'); beep(); setTimeout(function(){ aff.classList.remove('chrono-fini'); },4000); }
+    function tick(){ restant--; maj(); if(restant<=0) fini(); }
+    function demarrer(){ if(restant<=0) return; debloqueAudio(); enMarche=true; go.textContent='Pause'; timer=setInterval(tick,1000); }
+
+    pill.addEventListener('click', function(){ var o=panel.hidden; panel.hidden=!o; pill.setAttribute('aria-expanded', o?'true':'false'); wrap.classList.toggle('ouvert', o); });
+    document.getElementById('chronoX').addEventListener('click', function(){ panel.hidden=true; pill.setAttribute('aria-expanded','false'); wrap.classList.remove('ouvert'); });
+    go.addEventListener('click', function(){ enMarche ? stop() : demarrer(); });
+    document.getElementById('chronoReset').addEventListener('click', function(){ stop(); restant=total; aff.classList.remove('chrono-fini'); maj(); });
+    document.getElementById('chronoPresets').addEventListener('click', function(e){
+      var b=e.target.closest('button[data-min]'); if(!b) return;
+      debloqueAudio(); stop(); total=parseInt(b.getAttribute('data-min'),10)*60; restant=total;
+      aff.classList.remove('chrono-fini'); maj();
+      document.querySelectorAll('#chronoPresets button[data-min]').forEach(function(x){ x.classList.toggle('actif', x===b); });
+    });
+    maj();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
