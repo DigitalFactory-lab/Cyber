@@ -16,6 +16,7 @@
 .exp small{display:block; font-weight:400; color:var(--muted); font-size:13.5px}
 .corps{padding:0 18px 14px; white-space:pre-line}
 .msg-shot{display:block; width:100%; max-width:100%; border-radius:10px; border:1px solid var(--border); margin:4px 0 2px}
+.msg-qr{display:block; width:150px; height:150px; margin:12px 0 2px; border:1px solid var(--border); border-radius:10px; padding:8px; background:#fff}
 .attente{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; background:var(--wash); border-radius:10px; padding:11px 14px}
 .attente span{color:var(--muted); font-size:14.5px; font-weight:600}
 .btn-reveal{background:var(--mauve); color:#fff; border:none; border-radius:10px; padding:10px 16px; font-weight:700; font-size:14px; cursor:pointer; flex:none}
@@ -45,7 +46,7 @@
   <a class="nav-link" href="index.html#programme">Programme</a>
   <span class="etape-tag">Étape 4 · 11:15–12:05</span>
   <span class="spacer"></span>
-  <span class="progres mono" id="progres">0 / 10 analysés</span>
+  <span class="progres mono" id="progres">0 / 11 analysés</span>
 </header>
 
 <main>
@@ -79,7 +80,7 @@
 
   <section class="exo">
     <div class="exo-tete"><span class="pic"><svg class="ei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l2 3h4l2-3h4"/><path d="M5 6h14l2 6v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5Z"/></svg></span><b>Exercice — la boîte de réception piégée</b>
-      <span class="compteur" id="compteur">0 / 10</span></div>
+      <span class="compteur" id="compteur">0 / 11</span></div>
     <div class="exo-corps">
       <div id="liste"></div>
 
@@ -192,7 +193,13 @@ var MESSAGES=[
   corps:'Votre code de vérification est 482 913. Ne le partagez avec personne.\n(Vous n\'avez pourtant rien demandé…)',
   lien:null, dest:null,
   verdict:'verif',
-  explication:'Un code reçu sans l\'avoir demandé = quelqu\'un essaie peut-être de se connecter à votre compte en ce moment. On ne transmet JAMAIS ce code à qui que ce soit — et on change le mot de passe du compte concerné.'}
+  explication:'Un code reçu sans l\'avoir demandé = quelqu\'un essaie peut-être de se connecter à votre compte en ce moment. On ne transmet JAMAIS ce code à qui que ce soit — et on change le mot de passe du compte concerné.'},
+ {type:'mail', exp:'SPF Finances — Remboursement', meta:'remboursement@spf-fin-be.info · Objet : Un remboursement de 148,30 € vous attend',
+  corps:'Bonjour,\nAprès vérification de votre dossier, un remboursement de 148,30 € est disponible. Pour le recevoir, confirmez votre identité en scannant ce QR code avec votre téléphone :',
+  qr:'assets/qr-remboursement.png',
+  lien:null, dest:null,
+  verdict:'alerte',
+  explication:'Le piège du QR code (« quishing ») : l\'adresse est cachée dans l\'image — impossible de la prévisualiser par un appui long comme un lien. Celui-ci mène à un faux site (spf-remboursement.be-verif.info), pas au SPF Finances. Une administration ne demande jamais de « confirmer son identité » via un QR reçu par mail, et un vrai remboursement passe par MyMinfin. Le réflexe : ne pas scanner, et vérifier soi-même sur myminfin.be.'}
 ];
 
 var VLIB={ok:'FIABLE', verif:'JE VÉRIFIE', alerte:'PIÈGE'};
@@ -205,7 +212,7 @@ MESSAGES.forEach(function(m, i){
   var pcls = m.type==='mail'?'p-mail': m.type==='wa'?'p-wa':'p-sms';
   var h='<div class="msg-tete"><div class="pastille '+pcls+'">'+ic+'</div>'+
     '<div class="exp">'+m.exp+'<small>'+m.meta+'</small></div></div>'+
-    '<div class="corps">'+(m.image?'<img class="msg-shot" src="'+m.image+'" alt="Aperçu du message — '+m.exp+'">':m.corps)+(m.lien?'\n<span class="lien">'+m.lien+'</span>':'')+'</div>';
+    '<div class="corps">'+(m.image?'<img class="msg-shot" src="'+m.image+'" alt="Aperçu du message — '+m.exp+'">':m.corps)+(m.qr?'<img class="msg-qr" src="'+m.qr+'" alt="QR code reçu dans le message">':'')+(m.lien?'\n<span class="lien">'+m.lien+'</span>':'')+'</div>';
   h+='<div class="verdicts">'+
      '<button class="vbtn vb-ok" data-i="'+i+'" data-v="ok">Fiable</button>'+
      '<button class="vbtn vb-verif" data-i="'+i+'" data-v="verif">Je vérifie</button>'+
