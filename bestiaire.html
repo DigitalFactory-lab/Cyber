@@ -18,6 +18,15 @@
 .nom-btn.bon{border-color:var(--ok); background:var(--ok-soft); color:var(--ok); font-weight:800}
 .nom-btn:disabled{opacity:.5; cursor:default}
 .nom-btn.bon:disabled,.nom-btn.choisi:disabled{opacity:1}
+.video-link{font:inherit; color:var(--blue); background:none; border:none; padding:0; cursor:pointer; text-decoration:underline; font-weight:600}
+.video-link:hover{color:var(--mauve)}
+.video-modal{border:none; border-radius:16px; padding:0; background:transparent; max-width:none; overflow:visible}
+.video-modal::backdrop{background:rgba(27,26,43,.6)}
+.video-wrap{position:relative; width:min(90vw,48vh); aspect-ratio:9/16; background:#000; border-radius:16px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.video-wrap iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.video-close{position:absolute; top:8px; right:8px; z-index:2; width:38px; height:38px; border-radius:50%; border:none;
+  background:rgba(255,255,255,.92); color:#1B1A2B; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.video-close:hover{background:#fff}
 </style>
 </head>
 <body>
@@ -73,7 +82,7 @@
     <div class="memo" style="margin-top:14px"><b>Et cette liste n'est pas fermée :</b> les arnaques se multiplient,
       se diversifient et se réinventent sans cesse — impossible de toutes les connaître par cœur. C'est bien pour ça
       que le <b>réflexe</b> compte plus que la liste. Un exemple parmi d'autres :
-      <a href="https://www.youtube.com/shorts/dEkOGvb2kM8" target="_blank" rel="noopener">cette courte vidéo</a>.</div>
+<button type="button" class="video-link" id="videoOpen">cette courte vidéo</button>.</div>
   </section>
 
   <section>
@@ -87,6 +96,13 @@
   <a class="suivant" href="etape2.html"><span class="dir">Étape suivante →</span><span class="titre" style="display:block">Protéger ses accès</span></a>
 </nav>
 <footer class="colophon">Atelier Cyber-réflexes · Aucune donnée n'est enregistrée ni envoyée.</footer>
+
+<dialog id="videoModal" class="video-modal" aria-label="Vidéo — exemple d'arnaque">
+  <div class="video-wrap">
+    <button type="button" class="video-close" id="videoClose" aria-label="Fermer la vidéo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button>
+    <iframe id="videoFrame" src="" title="Vidéo — exemple d'arnaque" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+</dialog>
 
 <script src="assets/site.js"></script>
 <script>
@@ -163,6 +179,22 @@ document.getElementById('finEtape').addEventListener('click',function(){
   document.getElementById('finMsg').innerHTML='<div class="resultat ok"><span class="tag ok">Étape validée</span>'+
     '<p style="margin-bottom:0">Les familles sont identifiées. En avant pour la suite.</p></div>';
 });
+
+// Vidéo exemple : lecteur dans une fenêtre, chargé seulement au clic
+(function(){
+  var modal=document.getElementById('videoModal'), open=document.getElementById('videoOpen');
+  if(!modal || !open) return;
+  var frame=document.getElementById('videoFrame');
+  var SRC='https://www.youtube-nocookie.com/embed/dEkOGvb2kM8?autoplay=1&rel=0';
+  function fermer(){ frame.src=''; if(modal.open) (modal.close ? modal.close() : modal.removeAttribute('open')); }
+  open.addEventListener('click', function(){
+    frame.src=SRC;
+    if(modal.showModal) modal.showModal(); else modal.setAttribute('open','');
+  });
+  document.getElementById('videoClose').addEventListener('click', fermer);
+  modal.addEventListener('click', function(e){ if(e.target===modal) fermer(); });
+  modal.addEventListener('close', function(){ frame.src=''; });
+})();
 })();
 </script>
 </body>
