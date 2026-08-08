@@ -53,13 +53,16 @@ var CR = (function(){
       try{
         if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
         var t0=actx.currentTime;
-        [0,0.28,0.56].forEach(function(d){
-          var o=actx.createOscillator(), g=actx.createGain();
-          o.type='sine'; o.frequency.value=880; o.connect(g); g.connect(actx.destination);
-          g.gain.setValueAtTime(0.0001,t0+d);
-          g.gain.exponentialRampToValueAtTime(0.5,t0+d+0.02);
-          g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.22);
-          o.start(t0+d); o.stop(t0+d+0.24);
+        // 3 signaux distincts, chacun un court double-bip montant
+        [0,0.7,1.4].forEach(function(base){
+          [[0,880],[0.18,1175]].forEach(function(p){
+            var o=actx.createOscillator(), g=actx.createGain(), t=t0+base+p[0];
+            o.type='sine'; o.frequency.value=p[1]; o.connect(g); g.connect(actx.destination);
+            g.gain.setValueAtTime(0.0001,t);
+            g.gain.exponentialRampToValueAtTime(0.5,t+0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001,t+0.15);
+            o.start(t); o.stop(t+0.16);
+          });
         });
       }catch(e){}
     }
