@@ -53,8 +53,8 @@ var CR = (function(){
       try{
         if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
         var t0=actx.currentTime;
-        // 3 signaux distincts, chacun un court double-bip montant
-        [0,0.7,1.4].forEach(function(base){
+        // série de bips distincts (~3 s) pour bien s'entendre dans la salle
+        [0,0.55,1.1,1.65,2.2,2.75].forEach(function(base){
           [[0,880],[0.18,1175]].forEach(function(p){
             var o=actx.createOscillator(), g=actx.createGain(), t=t0+base+p[0];
             o.type='sine'; o.frequency.value=p[1]; o.connect(g); g.connect(actx.destination);
