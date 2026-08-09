@@ -37,7 +37,7 @@ var CR = (function(){
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V9"/><path d="M9 2h6"/></svg><span>Minuteur</span></button>'+
       '<div class="chrono-panel" id="chronoPanel" hidden>'+
         '<div class="chrono-tete"><b>Minuteur</b><button type="button" class="chrono-x" id="chronoX" aria-label="Fermer le minuteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div>'+
-        '<div class="chrono-aff" id="chronoAff">05:00</div>'+
+        '<div class="chrono-set"><button type="button" class="chrono-adj" data-adj="-1" aria-label="Moins une minute">−</button><div class="chrono-aff" id="chronoAff">05:00</div><button type="button" class="chrono-adj" data-adj="1" aria-label="Plus une minute">+</button></div>'+
         '<div class="chrono-presets" id="chronoPresets"><button type="button" data-min="3">3</button><button type="button" data-min="5">5</button><button type="button" data-min="10">10</button><button type="button" data-min="25">25</button><span class="chrono-unit">min</span></div>'+
         '<div class="chrono-cmd"><button type="button" class="chrono-go" id="chronoGo">Démarrer</button><button type="button" class="chrono-reset" id="chronoReset">Reset</button></div>'+
       '</div>';
@@ -80,6 +80,14 @@ var CR = (function(){
       debloqueAudio(); stop(); total=parseInt(b.getAttribute('data-min'),10)*60; restant=total;
       aff.classList.remove('chrono-fini'); maj();
       document.querySelectorAll('#chronoPresets button[data-min]').forEach(function(x){ x.classList.toggle('actif', x===b); });
+    });
+    wrap.addEventListener('click', function(e){
+      var a=e.target.closest('.chrono-adj'); if(!a) return;
+      var v=restant + parseInt(a.getAttribute('data-adj'),10)*60;
+      if(v<60) v=60; if(v>99*60) v=99*60;
+      restant=v; if(!enMarche) total=v;
+      aff.classList.remove('chrono-fini'); maj();
+      document.querySelectorAll('#chronoPresets button[data-min]').forEach(function(x){ x.classList.remove('actif'); });
     });
     maj();
   }
