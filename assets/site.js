@@ -37,7 +37,7 @@ var CR = (function(){
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V9"/><path d="M9 2h6"/></svg><span>Minuteur</span></button>'+
       '<div class="chrono-panel" id="chronoPanel" hidden>'+
         '<div class="chrono-tete"><b>Minuteur</b><button type="button" class="chrono-x" id="chronoX" aria-label="Fermer le minuteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div>'+
-        '<div class="chrono-set"><button type="button" class="chrono-adj" data-adj="-1" aria-label="Moins une minute">−</button><div class="chrono-aff" id="chronoAff">05:00</div><button type="button" class="chrono-adj" data-adj="1" aria-label="Plus une minute">+</button></div>'+
+        '<div class="chrono-set"><button type="button" class="chrono-adj" data-adj="-1" aria-label="Moins une minute">−</button><input type="text" class="chrono-aff" id="chronoAff" value="05:00" inputmode="numeric" aria-label="Durée du minuteur (modifiable au clavier)"><button type="button" class="chrono-adj" data-adj="1" aria-label="Plus une minute">+</button></div>'+
         '<div class="chrono-presets" id="chronoPresets"><button type="button" data-min="3">3</button><button type="button" data-min="5">5</button><button type="button" data-min="10">10</button><button type="button" data-min="25">25</button><span class="chrono-unit">min</span></div>'+
         '<div class="chrono-cmd"><button type="button" class="chrono-go" id="chronoGo">Démarrer</button><button type="button" class="chrono-reset" id="chronoReset">Reset</button></div>'+
       '</div>';
@@ -47,7 +47,7 @@ var CR = (function(){
         aff=document.getElementById('chronoAff'), go=document.getElementById('chronoGo');
 
     function fmt(s){ var m=Math.floor(s/60), r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
-    function maj(){ aff.textContent=fmt(restant); }
+    function maj(){ aff.value=fmt(restant); }
     function debloqueAudio(){ try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); }catch(e){} }
     function beep(){
       try{
@@ -66,10 +66,10 @@ var CR = (function(){
         });
       }catch(e){}
     }
-    function stop(){ clearInterval(timer); timer=null; enMarche=false; go.textContent='Démarrer'; }
+    function stop(){ clearInterval(timer); timer=null; enMarche=false; go.textContent='Démarrer'; aff.readOnly=false; }
     function fini(){ stop(); restant=0; maj(); aff.classList.add('chrono-fini'); beep(); setTimeout(function(){ aff.classList.remove('chrono-fini'); },4000); }
     function tick(){ restant--; maj(); if(restant<=0) fini(); }
-    function demarrer(){ if(restant<=0) return; debloqueAudio(); enMarche=true; go.textContent='Pause'; timer=setInterval(tick,1000); }
+    function demarrer(){ if(restant<=0) return; debloqueAudio(); enMarche=true; go.textContent='Pause'; aff.readOnly=true; timer=setInterval(tick,1000); }
 
     pill.addEventListener('click', function(){ var o=panel.hidden; panel.hidden=!o; pill.setAttribute('aria-expanded', o?'true':'false'); wrap.classList.toggle('ouvert', o); });
     document.getElementById('chronoX').addEventListener('click', function(){ panel.hidden=true; pill.setAttribute('aria-expanded','false'); wrap.classList.remove('ouvert'); });
@@ -89,6 +89,21 @@ var CR = (function(){
       aff.classList.remove('chrono-fini'); maj();
       document.querySelectorAll('#chronoPresets button[data-min]').forEach(function(x){ x.classList.remove('actif'); });
     });
+    function parseEntree(str){
+      str=(str||'').trim(); var m=0, s=0;
+      if(str.indexOf(':')>-1){ var pa=str.split(':'); m=parseInt(pa[0]||'0',10)||0; s=parseInt(pa[1]||'0',10)||0; }
+      else { var d=str.replace(/\D/g,''); if(!d) return null; if(d.length<=2){ m=parseInt(d,10); } else { s=parseInt(d.slice(-2),10); m=parseInt(d.slice(0,-2),10); } }
+      if(s>59) s=59; var tot=m*60+s; if(tot<5) tot=5; if(tot>99*60+59) tot=99*60+59; return tot;
+    }
+    function applique(){
+      var t=parseEntree(aff.value); if(t==null) t=restant;
+      restant=t; if(!enMarche) total=t;
+      aff.classList.remove('chrono-fini'); maj();
+      document.querySelectorAll('#chronoPresets button[data-min]').forEach(function(x){ x.classList.remove('actif'); });
+    }
+    aff.addEventListener('focus', function(){ if(enMarche){ aff.blur(); return; } setTimeout(function(){ try{aff.select();}catch(e){} },0); });
+    aff.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); applique(); aff.blur(); } });
+    aff.addEventListener('blur', applique);
     maj();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
