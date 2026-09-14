@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Mon carnet de bord — Cyber-réflexes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#26243A; --muted:#6F6C86;
@@ -119,8 +122,10 @@ small{color:var(--muted)}
   @page{size:A4; margin:0}
 }
 </style>
+<link rel="stylesheet" href="assets/factory-editorial.css">
+<link rel="stylesheet" href="assets/carnet-editorial.css">
 </head>
-<body>
+<body class="factory-carnet factory-carnet-v2">
 
 <div class="toolbar">
   <span class="t">Mon carnet de bord</span>
@@ -133,6 +138,7 @@ small{color:var(--muted)}
   <!-- COUVERTURE -->
   <section class="page cover">
     <div class="df-top"><img src="assets/logodf.png" alt="Digital Factory By forem"></div>
+    <div class="cover-art"><img src="assets/hero-factory.jpg" alt="Illustration Cyber-réflexes"></div>
     <div class="cover-main">
       <div class="logo-row">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 4.5 5.5v5.2c0 4.6 3.1 8.4 7.5 10 4.4-1.6 7.5-5.4 7.5-10V5.5L12 2.5Z" fill="#5B41B0"/><path d="m8.6 12 2.3 2.3 4.5-4.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -152,7 +158,7 @@ small{color:var(--muted)}
   </section>
 
   <!-- 1. VERROUILLER -->
-  <section class="page">
+  <section class="page" data-folio="01">
     <div class="sec-tete"><span class="sec-num">1</span><div><div class="sur">Étape 1</div><h2>Verrouiller mon appareil</h2></div></div>
 
     <p>Le téléphone est <b>la clé de toute la vie numérique</b> : mails, banque, proches, paiement. Le verrouiller n'est pas un détail.</p>
@@ -183,22 +189,28 @@ small{color:var(--muted)}
   </section>
 
   <!-- 2. BESTIAIRE -->
-  <section class="page">
+  <section class="page bestiaire-page" data-folio="02">
     <div class="sec-tete"><span class="sec-num">2</span><div><div class="sur">Étape 2</div><h2>Le bestiaire des menaces</h2></div></div>
     <p>Six « bêtes » rôdent dans le monde numérique. Reconnaître la famille suffit à savoir quoi faire.</p>
 
-    <div class="bete"><span class="ic"><img src="assets/virus.png" alt="Illustration : virus"></span><div><span class="nom">Virus</span> — s'installe sans permission et se propage de fichier en fichier pour endommager l'appareil.</div></div>
-    <div class="bete"><span class="ic"><img src="assets/cheval.png" alt="Illustration : cheval de Troie"></span><div><span class="nom">Cheval de Troie</span> — se fait passer pour utile (jeu, logiciel gratuit) mais cache un intrus.</div></div>
-    <div class="bete"><span class="ic"><img src="assets/spy.png" alt="Illustration : logiciel espion"></span><div><span class="nom">Spyware (espion)</span> — observe en silence : ce que vous tapez, vos mots de passe, vos messages.</div></div>
-    <div class="bete"><span class="ic"><img src="assets/ransom.png" alt="Illustration : rançongiciel"></span><div><span class="nom">Ransomware (rançon)</span> — bloque vos fichiers ou l'appareil et exige un paiement pour les rendre.</div></div>
-    <div class="bete"><span class="ic"><img src="assets/adware.png" alt="Illustration : logiciel publicitaire"></span><div><span class="nom">Adware (pub)</span> — inonde l'appareil de publicités et le ralentit, souvent installé avec un logiciel gratuit.</div></div>
-    <div class="bete"><span class="ic"><img src="assets/fish.png" alt="Illustration : hameçonnage"></span><div><span class="nom">Hameçonnage (phishing)</span> — pas un programme : une tromperie. Un faux message qui imite un organisme connu pour vous faire cliquer ou donner vos données.</div></div>
+    <figure class="bestiaire-banner">
+      <img src="assets/hero-bestiaire-factory.jpg" alt="Les six menaces du bestiaire, dans le même univers graphique que le site">
+    </figure>
+
+    <div class="bestiaire-liste">
+      <div class="bete"><span class="nom">Virus</span><span>s'installe sans permission et se propage de fichier en fichier pour endommager l'appareil.</span></div>
+      <div class="bete"><span class="nom">Cheval de Troie</span><span>se fait passer pour utile (jeu, logiciel gratuit) mais cache un intrus.</span></div>
+      <div class="bete"><span class="nom">Spyware (espion)</span><span>observe en silence : ce que vous tapez, vos mots de passe, vos messages.</span></div>
+      <div class="bete"><span class="nom">Ransomware (rançon)</span><span>bloque vos fichiers ou l'appareil et exige un paiement pour les rendre.</span></div>
+      <div class="bete"><span class="nom">Adware (pub)</span><span>inonde l'appareil de publicités et le ralentit, souvent installé avec un logiciel gratuit.</span></div>
+      <div class="bete"><span class="nom">Hameçonnage (phishing)</span><span>pas un programme : une tromperie. Un faux message imite un organisme connu pour vous faire cliquer ou donner vos données.</span></div>
+    </div>
 
     <div class="cle" style="margin-top:16px"><b>Le point commun :</b> presque toutes entrent parce qu'on leur a <b>ouvert la porte</b> — un clic, une pièce jointe, une installation. Le meilleur antivirus, c'est le réflexe de vérification.</div>
   </section>
 
   <!-- 3. ACCÈS -->
-  <section class="page">
+  <section class="page" data-folio="03">
     <div class="sec-tete"><span class="sec-num">3</span><div><div class="sur">Étape 3</div><h2>Protéger mes accès</h2></div></div>
 
     <h3>Fabriquer sa phrase de passe — la méthode des 4 mots</h3>
@@ -233,7 +245,7 @@ small{color:var(--muted)}
   </section>
 
   <!-- 4. MESSAGES PIÉGÉS -->
-  <section class="page">
+  <section class="page" data-folio="04">
     <div class="sec-tete"><span class="sec-num">4</span><div><div class="sur">Étape 4</div><h2>Repérer les messages piégés</h2></div></div>
 
     <h3>Avant de cliquer, je vérifie — les 4 questions</h3>
@@ -259,7 +271,7 @@ small{color:var(--muted)}
   </section>
 
   <!-- 5. DONNÉES -->
-  <section class="page">
+  <section class="page" data-folio="05">
     <div class="sec-tete"><span class="sec-num">5</span><div><div class="sur">Étape 5</div><h2>Maîtriser mes données</h2></div></div>
 
     <div class="grid2" style="margin-bottom:14px">
@@ -295,7 +307,7 @@ small{color:var(--muted)}
   </section>
 
   <!-- 6. RÉAGIR -->
-  <section class="page">
+  <section class="page" data-folio="06">
     <div class="sec-tete"><span class="sec-num">6</span><div><div class="sur">Étape 6</div><h2>Réagir en cas d'incident</h2></div></div>
 
     <div class="cle" style="border-color:var(--bad); background:var(--bad-soft)"><b>Les 2 erreurs à ne jamais commettre :</b> ne rien dire par honte (la victime n'est jamais coupable) · payer une rançon (ça ne garantit rien et ça finance la suite).</div>
@@ -321,7 +333,7 @@ small{color:var(--muted)}
   </section>
 
   <!-- 7. ENGAGEMENT -->
-  <section class="page">
+  <section class="page closing-page" data-folio="07">
     <div class="sec-tete"><span class="sec-num">★</span><div><div class="sur">Clôture</div><h2>Mon engagement</h2></div></div>
     <p>Une journée entière ne change rien si rien ne change ce soir. Choisis <b>un seul</b> réflexe prioritaire — celui que tu appliques dès aujourd'hui.</p>
 

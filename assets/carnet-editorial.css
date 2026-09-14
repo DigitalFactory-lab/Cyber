@@ -1,0 +1,234 @@
+/* Carnet A4 — déclinaison éditoriale du site Cyber-réflexes */
+body.factory-carnet-v2{
+  background:#E8E3F1;
+  color:#18132D;
+  font-family:"DM Sans","DejaVu Sans",sans-serif;
+}
+
+body.factory-carnet-v2 .doc{max-width:850px}
+body.factory-carnet-v2 .page{
+  position:relative;
+  overflow:hidden;
+  min-height:277mm;
+  padding:16mm 15mm 15mm;
+  border:1px solid rgba(24,19,45,.12);
+  border-radius:7px 42px 7px 7px;
+  background:#FBFAF7;
+  box-shadow:18px 18px 0 rgba(49,93,206,.14);
+}
+body.factory-carnet-v2 .page>*{position:relative;z-index:1}
+
+body.factory-carnet-v2 .page:not(.cover)::after{
+  content:"CYBER-RÉFLEXES   ·   " attr(data-folio);
+  position:absolute;
+  right:15mm;
+  bottom:6mm;
+  z-index:2;
+  color:#716B82;
+  font-family:"Space Grotesk","DejaVu Sans",sans-serif;
+  font-size:7.2pt;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+
+body.factory-carnet-v2 .sec-tete{
+  display:grid;
+  grid-template-columns:17mm 1fr;
+  gap:5mm;
+  align-items:center;
+  margin-bottom:8mm;
+  padding:0 0 6mm;
+  border:0;
+  border-bottom:1px solid rgba(24,19,45,.18);
+}
+body.factory-carnet-v2 .sec-num{
+  width:17mm;height:17mm;
+  border-radius:4px 10mm 4px 4px;
+  background:#6847C7;
+  font-size:18pt;
+}
+body.factory-carnet-v2 .sec-tete .sur{
+  margin-bottom:1mm;
+  color:#F25583;
+  font-size:8pt;
+  letter-spacing:.18em;
+}
+body.factory-carnet-v2 .sec-tete h2{
+  max-width:150mm;
+  color:#18132D;
+  font-size:24pt;
+  line-height:.94;
+  letter-spacing:-.045em;
+}
+body.factory-carnet-v2 h3{
+  margin:5mm 0 2.5mm;
+  color:#432890;
+  font-size:12.5pt;
+  letter-spacing:-.015em;
+}
+body.factory-carnet-v2 p,
+body.factory-carnet-v2 li{font-size:10.5pt;line-height:1.48}
+body.factory-carnet-v2 small{font-size:8.5pt;line-height:1.38}
+
+body.factory-carnet-v2 .grid2{gap:3.5mm}
+body.factory-carnet-v2 .carte,
+body.factory-carnet-v2 .bloc{
+  border:1px solid rgba(24,19,45,.15);
+  border-radius:5px 13mm 5px 5px;
+  background:#fff;
+  box-shadow:none;
+}
+body.factory-carnet-v2 .grid2 .carte:nth-child(2n){background:#F1EDFF}
+body.factory-carnet-v2 .cle{
+  border:0;
+  border-left:4px solid #6847C7;
+  border-radius:4px 11mm 4px 4px;
+  background:#E7DEFF;
+}
+body.factory-carnet-v2 .remplir{
+  border:1.5px dashed #6847C7;
+  border-radius:5px 12mm 5px 5px;
+  background:rgba(255,255,255,.72);
+}
+body.factory-carnet-v2 .check li{border-color:rgba(24,19,45,.14)}
+body.factory-carnet-v2 .box{border-radius:3px;border-color:#6847C7}
+
+/* Couverture : même contraste texte / grande image que la landing page */
+body.factory-carnet-v2 .cover{
+  display:block;
+  min-height:297mm;
+  padding:0;
+  border:0;
+  border-radius:7px 42px 7px 7px;
+  background:#F8F6FC;
+  text-align:left;
+}
+body.factory-carnet-v2 .cover-art{
+  position:absolute;
+  inset:0 0 0 auto;
+  width:48%;
+  height:100%;
+  overflow:hidden;
+  border-radius:0 42px 0 34mm;
+  background:#18132D;
+}
+body.factory-carnet-v2 .cover-art::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(24,19,45,0) 58%,rgba(24,19,45,.30));
+}
+body.factory-carnet-v2 .cover-art img{
+  width:100%;height:100%;object-fit:cover;object-position:52% center;
+}
+body.factory-carnet-v2 .cover .df-top{
+  top:16mm;left:16mm;right:auto;text-align:left;
+}
+body.factory-carnet-v2 .cover .df-top img{width:31mm}
+body.factory-carnet-v2 .cover .cover-main{
+  width:56%;
+  margin:0;
+  padding:67mm 12mm 20mm 16mm;
+}
+body.factory-carnet-v2 .cover .logo-row{
+  justify-content:flex-start;
+  gap:4mm;
+  margin-bottom:13mm;
+}
+body.factory-carnet-v2 .cover .logo-row svg{width:13mm;height:13mm}
+body.factory-carnet-v2 .cover .marque{
+  max-width:35mm;
+  font-size:16pt;
+  line-height:1.05;
+}
+body.factory-carnet-v2 .cover h1{
+  max-width:85mm;
+  margin:0;
+  color:#18132D;
+  font-size:34pt;
+  line-height:.92;
+  letter-spacing:-.055em;
+}
+body.factory-carnet-v2 .cover .accroche{
+  max-width:78mm;
+  margin:7mm 0 0;
+  color:#625C73;
+  font-size:11pt;
+  line-height:1.55;
+}
+body.factory-carnet-v2 .cover .id{
+  width:76mm;
+  max-width:none;
+  margin:16mm 0 0;
+  grid-template-columns:1fr;
+  gap:8mm;
+}
+body.factory-carnet-v2 .cover .subsides-pdf{
+  left:16mm;right:auto;bottom:13mm;width:72mm;text-align:left;
+}
+body.factory-carnet-v2 .cover .subsides-pdf img{width:24mm;max-width:none}
+
+/* Bestiaire : l'illustration exacte du site et une liste éditoriale simple */
+body.factory-carnet-v2 .bestiaire-banner{
+  width:100%;
+  height:54mm;
+  margin:5mm 0 4mm;
+  overflow:hidden;
+  border-radius:5px 20mm 5px 5px;
+  background:#18132D;
+}
+body.factory-carnet-v2 .bestiaire-banner img{
+  display:block;
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+body.factory-carnet-v2 .bestiaire-liste{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  column-gap:8mm;
+  border-top:1px solid rgba(24,19,45,.18);
+}
+body.factory-carnet-v2 .bestiaire-liste .bete{
+  display:block;
+  min-height:0;
+  padding:3mm 0;
+  border:0;
+  border-bottom:1px solid rgba(24,19,45,.18);
+  border-radius:0;
+  background:transparent;
+  font-size:8.6pt;
+  line-height:1.34;
+}
+body.factory-carnet-v2 .bestiaire-liste .nom{
+  display:block;
+  margin-bottom:.7mm;
+  color:#432890;
+  font-family:"Space Grotesk","DejaVu Sans",sans-serif;
+  font-size:10pt;
+  font-weight:700;
+  line-height:1.12;
+}
+body.factory-carnet-v2 .bestiaire-page .cle{margin-top:5mm!important}
+
+/* Dernière page sur le même fond neutre que les autres feuilles */
+body.factory-carnet-v2 .closing-page{
+  background:#FBFAF7;
+}
+body.factory-carnet-v2 .closing-page .engage{
+  margin-top:10mm;
+  border:2px solid #6847C7;
+  border-radius:5px 18mm 5px 5px;
+  background:rgba(255,255,255,.76);
+}
+
+@media print{
+  body.factory-carnet-v2{background:#fff}
+  body.factory-carnet-v2 .page{
+    min-height:297mm;
+    margin:0;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  body.factory-carnet-v2 .cover{min-height:297mm}
+}
