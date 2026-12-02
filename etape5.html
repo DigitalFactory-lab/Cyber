@@ -105,10 +105,10 @@
     <div class="exo-corps">
       <p>Ces contacts partent avec vous, format carte de portefeuille :</p>
       <div class="grid2">
-        <div class="mini-carte"><b><svg class="ei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg> Card Stop</b><br><span class="mono" style="font-size:19px">078 170 170</span><br><small>24 h/24 — carte volée, données bancaires compromises</small></div>
-        <div class="mini-carte"><b><svg class="ei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg> Signalement</b><br><span class="mono">suspect@safeonweb.be</span><br><small>transférer le message suspect, puis le supprimer</small></div>
+        <div class="mini-carte"><b><svg class="ei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg> Card Stop / Fraudstop</b><br><span class="mono" style="font-size:19px">078 170 170</span><br><small>24 h/24. Card Stop bloque la carte. Fraudstop vous oriente vers votre banque en cas de fraude en ligne. Ces services ne vous appellent jamais spontanément.</small><br><small>Document d’identité belge perdu ou volé ? Doc Stop · 00800 2123 2123.</small></div>
+        <div class="mini-carte"><b><svg class="ei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg> Signalement</b><br><span class="mono">suspect@safeonweb.be</span><br><small>transférer le message suspect. En cas de fraude, garder l’original</small></div>
         <div class="mini-carte"><b><svg class="ei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg> Référence</b><br><span class="mono">safeonweb.be</span><br><small>arnaques en cours, tests, application d'alerte</small></div>
-        <div class="mini-carte"><b><svg class="ei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M4 10h16"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/><path d="m12 3 8 5H4Z"/></svg> Argent perdu / identité volée</b><br>Ma banque + plainte à la police locale<br><small>avec les preuves (captures d'écran)</small></div>
+        <div class="mini-carte"><b><svg class="ei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M4 10h16"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/><path d="m12 3 8 5H4Z"/></svg> Argent perdu / identité volée</b><br>Ma banque + plainte à la police locale<br><small>garder messages, captures, dates et références des paiements. Police on Web accepte certains faits non urgents.</small></div>
       </div>
       <div class="actions">
         <button class="btn" id="finEtape">✓ J'ai terminé cette étape</button>
@@ -122,7 +122,7 @@
   <a href="etape4.html"><span class="dir">← Étape précédente</span><span class="titre" style="display:block">Maîtriser ses données</span></a>
   <a class="suivant" href="nadia.html"><span class="dir">Étape suivante →</span><span class="titre" style="display:block">Cas pratique — le journal de Nadia</span></a>
 </nav>
-<footer class="colophon">Atelier Cyber-réflexes · Aucune donnée n'est enregistrée ni envoyée.</footer>
+<footer class="colophon">Atelier Cyber-réflexes · La progression reste sur la tablette.</footer>
 
 <script src="assets/site.js"></script>
 <script src="assets/golden-tour.js"></script>
@@ -131,7 +131,7 @@
 /* ---- Exercice 1 : remettre la procédure dans l'ordre ---- */
 var ETAPES=[
  {t:'STOP — je coupe l\'interaction', d:'je raccroche, je ferme, je déconnecte'},
- {t:'Si données bancaires en jeu : Card Stop 078 170 170 + ma banque', d:'immédiatement — on bloque l\'argent d\'abord'},
+ {t:'Si données bancaires en jeu : Card Stop / Fraudstop 078 170 170 + ma banque', d:'immédiatement — on bloque l\'argent d\'abord'},
  {t:'Je change les mots de passe concernés depuis un appareil sûr', d:'la boîte mail d\'abord — c\'est elle qui ouvre tout le reste'},
  {t:'Je signale', d:'message suspect → suspect@safeonweb.be · perte d\'argent → plainte à la police locale'},
  {t:'Je préviens mes proches et je garde les preuves', d:'si mon compte a pu leur écrire · captures d\'écran'}
@@ -166,7 +166,7 @@ jeu.addEventListener('click',function(e){
 /* ---- Exercice 2 : scénarios ---- */
 var SCENARIOS=[
  {s:'J\'ai cliqué sur un lien et rempli mes coordonnées bancaires.',
-  a:['Card Stop 078 170 170 + ma banque immédiatement.',
+  a:['Card Stop / Fraudstop 078 170 170 + ma banque immédiatement.',
      'Surveiller le compte / faire bloquer.',
      'Signaler à suspect@safeonweb.be ; plainte à la police si de l\'argent a bougé.']},
  {s:'Mon compte Facebook envoie des messages tout seul à mes contacts.',
@@ -175,7 +175,7 @@ var SCENARIOS=[
      'Prévenir mes contacts de ne pas cliquer.']},
  {s:'J\'ai donné un code reçu par SMS à quelqu\'un qui se disait de la banque.',
   a:['Raccrocher, ne pas rappeler.',
-     'Appeler soi-même la vraie banque + Card Stop 078 170 170.',
+     'Appeler soi-même la vraie banque + Card Stop / Fraudstop 078 170 170.',
      'Changer les mots de passe concernés ; garder les preuves.']},
  {s:'Mon PC est bloqué, un message réclame 500 €.',
   a:['Ne pas payer — payer ne garantit rien et finance la suite.',

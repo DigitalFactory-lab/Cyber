@@ -77,7 +77,7 @@
 
   <section>
     <h2>La mission</h2>
-    <div class="quote">« On a rassemblé la boîte de réception d'un citoyen. Dix messages : des vrais, des pièges,
+    <div class="quote">« On a rassemblé la boîte de réception d'un citoyen. Onze messages : des vrais, des pièges,
     et des douteux. Votre travail : classer chaque message — FIABLE, PIÈGE, ou JE VÉRIFIE — et surtout dire POURQUOI.
     Les indices sont dans les détails. »</div>
     <div class="memo"><b>Le réflexe clé :</b> sur un vrai téléphone, un <b>appui long</b> sur un lien (sans le relâcher) affiche l'adresse réelle vers laquelle il mène — souvent différente de ce qu'il prétend. Ici, l'adresse de chaque lien est indiquée sous le message : examinez-la <b>avant</b> de trancher.</div>
@@ -111,11 +111,11 @@
       <div class="memo"><b>Au moindre doute sérieux :</b> on ne clique pas — on passe par le canal officiel
       (taper soi-même l'adresse, appeler le vrai numéro).</div>
       <div class="memo"><b>Savoir où arrivent vos vrais documents.</b> Vos factures, fiches de paie et courriers
-      officiels ont un canal fixe : <b>Doccle</b> (documents d'entreprises) et <b>Mon eBox</b> (administrations belges),
+      officiels ont plusieurs canaux possibles, dont <b>Doccle</b> (documents d'entreprises) et <b>Mon eBox</b> (administrations belges),
       accessibles avec itsme. Un « document » qui débarque ailleurs — par SMS, par mail avec un lien, par QR code —
       mérite la plus grande méfiance.</div>
       <div class="cle" style="margin-bottom:0"><b>Et on signale :</b> transférer le message suspect à
-      <span class="mono">suspect@safeonweb.be</span> (capture d'écran pour un SMS), puis le supprimer.</div>
+      <span class="mono">suspect@safeonweb.be</span> (capture d'écran pour un SMS), conserver l’original en cas de fraude.</div>
     </div>
   </section>
 
@@ -127,10 +127,9 @@
         <li>salaire irréaliste pour le poste ;</li>
         <li>embauche <b>sans entretien</b> ;</li>
         <li>demande de copie de carte d'identité ou d'IBAN <b>avant tout contrat</b> ;</li>
-        <li>frais à avancer.</li>
+        <li>paiement demandé pour un entretien ou commission pour transférer de l’argent via votre compte. Refusez et contactez l’agence par son numéro habituel.</li>
       </ul>
-      <div class="cle" style="margin-bottom:0"><b>Une vraie entreprise</b> ne demande jamais d'argent ni de
-      documents d'identité avant un engagement formel.</div>
+      <div class="cle" style="margin-bottom:0">Un recruteur vous écrit en privé après la publication de votre CV ? Vérifiez son identité auprès de l’entreprise avant de transmettre un document.</div>
     </div>
   </section>
 
@@ -156,7 +155,7 @@ var MESSAGES=[
   corps:'Votre colis BE-4471002 est retenu à notre dépôt. Des frais de douane de 1,99 € sont dus. Réglez sous 48 h pour éviter le renvoi :',
   lien:'bpost-colis-24.info/paiement', dest:'bpost-colis-24.info — ce n\'est PAS bpost.be. Domaine inconnu, créé pour l\'arnaque.',
   verdict:'alerte',
-  explication:'Micro-paiement surprise + lien hors du site officiel : la technique classique pour voler les données de carte. bpost prévient via son app ou un avis papier, jamais par e-mail avec paiement en ligne.'},
+  explication:'Micro-paiement surprise + lien hors du site officiel : la technique classique pour voler les données de carte. bpost peut annoncer de vrais frais d’importation par SMS ou e-mail. Pour vérifier ce colis, ouvrez vous-même My bpost ou Track & Trace.'},
  {type:'mail', exp:'Proximus — Facturation', meta:'facturation@proximus-clients.net · Objet : Votre facture est disponible — action requise',
   corps:'Cher client,\nVotre dernière facture n\'a pas pu être prélevée. Mettez à jour vos coordonnées de paiement pour éviter une interruption de service :',
   lien:'proximus-clients.net/moncompte', dest:'proximus-clients.net — le vrai domaine est proximus.be. « -clients.net » est un maquillage.',
@@ -168,7 +167,7 @@ var MESSAGES=[
   verdict:'alerte',
   explication:'Urgence + menace + demande de données : le trio complet du phishing bancaire. Une banque ne demande jamais de « confirmer ses données » par lien. Au moindre doute : appeler sa banque au numéro officiel.'},
  {type:'mail', exp:'Le Forem', meta:'noreply@forem.be · Objet : Convocation — rendez-vous avec votre conseiller',
-  corps:'Bonjour,\nVotre conseiller vous invite le mardi 14 juillet à 9 h 30 au centre de Charleroi, dossier n° 2026-18734.\nEn cas d\'empêchement, contactez votre conseiller via votre espace personnel ou au 0800 93 947.\nAucune pièce jointe, aucun paiement demandé.',
+  corps:'Bonjour,\nVotre conseiller vous invite le 14 juillet à 9 h 30 au centre de Charleroi, dossier n° 18734.\nEn cas d\'empêchement, contactez votre conseiller via votre espace personnel ou au 0800 93 947.\nAucune pièce jointe, aucun paiement demandé.',
   lien:null, dest:null,
   verdict:'ok',
   explication:'Domaine officiel (@forem.be), contenu attendu quand on est inscrit, références précises, aucune demande d\'argent ni de données. En cas de doute : appeler son conseiller — vérifier ne coûte rien.'},
@@ -176,7 +175,7 @@ var MESSAGES=[
   corps:'Coucou maman c\'est moi 😢 j\'ai cassé mon GSM, voici mon nouveau numéro. Tu peux me faire un virement urgent de 250 € ? Je t\'expliquerai ce soir, là je ne peux pas appeler.',
   lien:null, dest:null,
   verdict:'alerte',
-  explication:'L\'arnaque « au proche » : nouveau numéro + urgence + impossible d\'appeler. Le réflexe : appeler l\'ANCIEN numéro (ou un autre proche) pour vérifier. Jamais de virement sur simple message.'},
+  explication:'L\'arnaque « au proche » : nouveau numéro + urgence + impossible d\'appeler. Le réflexe : appeler l\'ANCIEN numéro (ou un autre proche) pour vérifier. Une voix familière peut aussi être imitée par IA. Rappelez le proche au numéro déjà enregistré avant tout virement.'},
  {type:'mail', exp:'RH Recrutement International', meta:'jobs.europe.rh@gmail.com · Objet : Félicitations — poste à pourvoir immédiatement',
   corps:'Votre profil a été sélectionné ! Poste en télétravail, 3 500 €/mois, aucune expérience requise.\nPour finaliser votre engagement, renvoyez : copie de votre carte d\'identité (recto-verso) et votre numéro de compte IBAN.',
   lien:null, dest:null,
@@ -193,12 +192,12 @@ var MESSAGES=[
   corps:'CSAM : vérifiez votre identité sous 48 h, sans quoi vos accès aux services publics seront suspendus :',
   lien:'csam-verification.be-secure.net', dest:'be-secure.net — rien à voir avec csam.be. Campagne de phishing réelle signalée par Safeonweb.',
   verdict:'alerte',
-  explication:'Les services publics ne demandent pas de vérification d\'identité par lien SMS. Le réflexe : taper soi-même csam.be dans le navigateur. Cette campagne a fait des milliers de signalements en Belgique.'},
- {type:'mail', exp:'ONEM — Service paiements', meta:'paiements-onem@secure-mail.eu · Objet : Régularisation de votre allocation',
-  corps:'Pour recevoir le paiement de votre allocation ce mois-ci, veuillez nous renvoyer par retour de mail votre numéro de compte IBAN ainsi qu\'une photo de votre carte bancaire (recto).',
+  explication:'Les services publics ne demandent pas de vérification d\'identité par lien SMS. Le réflexe : taper soi-même csam.be dans le navigateur.'},
+ {type:'mail', exp:'ONEM — Service paiements', meta:'paiements-onem@secure-mail.eu · Objet : Avis sur la fin de droit aux allocations',
+  corps:'Pour empêcher la suspension de votre allocation, veuillez nous renvoyer par retour de mail votre numéro de compte IBAN ainsi qu\'une photo de votre carte bancaire (recto).',
   lien:null, dest:null,
   verdict:'alerte',
-  explication:'Une administration ne demande JAMAIS l\'IBAN — encore moins une photo de carte — par retour de mail. Tout passe par les canaux officiels (e-Box, guichet, espace personnel). Et le domaine n\'est pas onem.be.'},
+  explication:'Vérifiez votre dossier en ouvrant vous-même myebox.be ou en contactant votre organisme de paiement. Ne répondez pas à ce message.'},
  {type:'sms', exp:'58123', meta:'SMS · expéditeur automatique',
   corps:'Votre code de vérification est 482 913. Ne le partagez avec personne.\n(Vous n\'avez pourtant rien demandé…)',
   lien:null, dest:null,
